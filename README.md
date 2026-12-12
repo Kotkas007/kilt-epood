@@ -1,2 +1,2 @@
 KILT e-pood
-Versioon 4.1
+Versioon 4.2
