@@ -4,7 +4,7 @@ const reply=(data,status=200)=>Response.json(data,{status,headers:{'Cache-Contro
 const names=['KILT kell 01', 'KILT kell 02', 'KILT kell 03', 'KILT kell 04', 'KILT kell 05', 'KILT kell 06', 'KILT kell 07', 'KILT kell 08', 'KILT kell 09'];
 function authorized(req){const p=process.env.ADMIN_PASSWORD||'';const a=Buffer.from(req.headers.get('authorization')||'');const b=Buffer.from('Bearer '+p);return p.length>=20&&a.length===b.length&&timingSafeEqual(a,b)}
 export default async function(req){try{
- console.log('Admin password configured:', (process.env.ADMIN_PASSWORD || '').length >= 20);
+ console.log('Password exists:', !!process.env.ADMIN_PASSWORD, 'Length:', (process.env.ADMIN_PASSWORD || '').length);
  const store=getStore({name:'orders',consistency:'strong'});
  if(req.method==='POST'){
  const {name,email,delivery,locker,basket}=await req.json();
